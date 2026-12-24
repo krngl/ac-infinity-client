@@ -73,8 +73,8 @@ If the credentials are rejected, an `AuthenticationError` is thrown.
 ### Controllers
 
 ```ts
-const controllers = await client.getControllers();        // controllers on your account
-const shared = await client.getSharedControllers();       // controllers others shared with you
+const controllers = await client.getControllers(); // controllers on your account
+const shared = await client.getSharedControllers(); // controllers others shared with you
 const controller = await client.getController({ controllerId: controllers[0].id });
 ```
 
@@ -122,11 +122,11 @@ Mode settings control what a device does: its mode, its levels, and the triggers
 ```ts
 const modes = await client.getDeviceModeSettings({ controllerId, port: 1 });
 
-modes.mode;                          // DeviceMode.AUTO
-modes.levelWhileOn;                  // 0–10
-modes.auto.highTemperature;          // { enabled: true, celsius: 28, fahrenheit: 82 }
-modes.vpd.target;                    // { enabled: false, value: 1.2 } (kPa)
-modes.schedule;                      // { start: 480, end: 1200 } (minutes after midnight)
+modes.mode; // DeviceMode.AUTO
+modes.levelWhileOn; // 0–10
+modes.auto.highTemperature; // { enabled: true, celsius: 28, fahrenheit: 82 }
+modes.vpd.target; // { enabled: false, value: 1.2 } (kPa)
+modes.schedule; // { start: 480, end: 1200 } (minutes after midnight)
 ```
 
 Only the fields you pass to `setDeviceModeSettings()` are changed:
@@ -168,14 +168,14 @@ await client.setDeviceModeSettings({
 });
 ```
 
-| Setting                                              | Unit / range                                                   |
-| ---------------------------------------------------- | -------------------------------------------------------------- |
-| `levelWhileOn`, `levelWhileOff`                      | 0–10                                                           |
-| `timer.toOn`, `timer.toOff`, `cycle.on`, `cycle.off` | seconds                                                        |
-| `schedule.start`, `schedule.end`                     | minutes after midnight (0–1439), `null` to clear               |
+| Setting                                              | Unit / range                                                         |
+| ---------------------------------------------------- | -------------------------------------------------------------------- |
+| `levelWhileOn`, `levelWhileOff`                      | 0–10                                                                 |
+| `timer.toOn`, `timer.toOff`, `cycle.on`, `cycle.off` | seconds                                                              |
+| `schedule.start`, `schedule.end`                     | minutes after midnight (0–1439), `null` to clear                     |
 | temperature triggers                                 | `celsius` (0–90) **or** `fahrenheit` (32–194), the other is computed |
-| humidity triggers                                    | percent (0–100)                                                |
-| VPD triggers                                         | kPa (0–9.9)                                                    |
+| humidity triggers                                    | percent (0–100)                                                      |
+| VPD triggers                                         | kPa (0–9.9)                                                          |
 
 ### Device settings
 
@@ -185,9 +185,9 @@ calibration.
 ```ts
 const settings = await client.getDeviceSettings({ controllerId, port: 0 });
 
-settings.name;             // 'Grow Tent'
-settings.temperatureUnit;  // TemperatureUnit.CELSIUS
-settings.calibration;      // { temperatureC, temperatureF, humidity, leafTemperatureC, leafTemperatureF }
+settings.name; // 'Grow Tent'
+settings.temperatureUnit; // TemperatureUnit.CELSIUS
+settings.calibration; // { temperatureC, temperatureF, humidity, leafTemperatureC, leafTemperatureF }
 
 await client.setDeviceSettings({
   controllerId,
@@ -205,10 +205,10 @@ As with temperature triggers, give the temperature calibration in either `temper
 
 ### Errors
 
-| Error                 | When                                                                                     |
-| --------------------- | ---------------------------------------------------------------------------------------- |
-| `AuthenticationError` | The login was rejected.                                                                  |
-| `ApiError`            | The API answered with a non-200 code. The error carries the vendor's `code` and `msg`.   |
+| Error                 | When                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| `AuthenticationError` | The login was rejected.                                                                 |
+| `ApiError`            | The API answered with a non-200 code. The error carries the vendor's `code` and `msg`.  |
 | `ZodError`            | A response didn't match the expected shape, or the changes you passed are out of range. |
 
 ```ts
@@ -225,17 +225,17 @@ try {
 
 ## API reference
 
-| Method                                                   | Returns                       |
-| -------------------------------------------------------- | ----------------------------- |
-| `AcInfinityClient.build({ email, password })`            | `Promise<AcInfinityClient>`   |
-| `authenticate()`                                         | `Promise<User>`               |
-| `getControllers()`                                       | `Promise<Controller[]>`       |
-| `getSharedControllers()`                                 | `Promise<Controller[]>`       |
-| `getController({ controllerId })`                        | `Promise<Controller>`         |
-| `getDeviceSettings({ controllerId, port })`              | `Promise<DeviceSettings>`     |
-| `setDeviceSettings({ controllerId, port, settings })`    | `Promise<void>`               |
-| `getDeviceModeSettings({ controllerId, port })`          | `Promise<DeviceModeSettings>` |
-| `setDeviceModeSettings({ controllerId, port, settings })`| `Promise<void>`               |
+| Method                                                    | Returns                       |
+| --------------------------------------------------------- | ----------------------------- |
+| `AcInfinityClient.build({ email, password })`             | `Promise<AcInfinityClient>`   |
+| `authenticate()`                                          | `Promise<User>`               |
+| `getControllers()`                                        | `Promise<Controller[]>`       |
+| `getSharedControllers()`                                  | `Promise<Controller[]>`       |
+| `getController({ controllerId })`                         | `Promise<Controller>`         |
+| `getDeviceSettings({ controllerId, port })`               | `Promise<DeviceSettings>`     |
+| `setDeviceSettings({ controllerId, port, settings })`     | `Promise<void>`               |
+| `getDeviceModeSettings({ controllerId, port })`           | `Promise<DeviceModeSettings>` |
+| `setDeviceModeSettings({ controllerId, port, settings })` | `Promise<void>`               |
 
 The package also exports the enums `ControllerDeviceType`, `DeviceType`, `DeviceMode`, `SensorType` and `TemperatureUnit`, and the types
 `Controller`, `ControllerDeviceInfo`, `ControllerPort`, `ControllerSensor`, `DeviceSettings`, `DeviceSettingsChanges`, `DeviceModeSettings`,
